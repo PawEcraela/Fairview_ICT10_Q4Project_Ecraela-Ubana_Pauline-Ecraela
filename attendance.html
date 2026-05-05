@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <title>Classmate System | 10-Topaz</title>
+    
+    <py-config>
+        packages = ["matplotlib", "numpy"]
+    </py-config>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #f8f5f0; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Mulish', sans-serif;
+        }
+
+        nav {       /* able to switch between pages  - aurora */
+            width: 100%;
+            background-color: #ffb4d5; 
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            position: relative;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover { 
+            opacity: 0.8; 
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -4px; left: 0;
+            background-color: white;
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { 
+            width: 100%; 
+         }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.05);
+            width: 500px;
+            margin: 50px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            background-color: #fbe6b6;
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            border: 2px solid #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        h1 { 
+            color: #ffa8c9;
+            margin-bottom: 15px; 
+            font-size: 24px; 
+            text-align: center; 
+            font-weight: 800; 
+        }
+        label { 
+            font-size: 14px; 
+            font-weight: bold; 
+            color: #555; 
+        }
+
+        select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #ffa8c9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover { 
+            background-color: #ff8fb8;
+            transform: scale(1.03);
+        }
+
+        #output-list {
+            width: 100%;
+            background-color: #fffecc;
+            padding: 20px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div style="font-weight: bold; font-size: 18px;">10-Topaz</div>
+        <div class="nav-links">
+            <a href="attendance.html">Classmates</a>
+            <a href="class.html">Attendance Tracker</a>
+            <a href="index.html">Gallery</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h1>Add Classmate</h1>
+            <label>Name</label>
+            <select id="input_name">
+                <option value="" disabled selected>Select Name</option>
+                <option value="Aurora">Aurora</option>
+                <option value="Audrey">Audrey</option>
+                <option value="Marley">Marley</option>
+                <option value="Zion">Zion</option>
+                <option value="Cyrenne">Cyrenne</option>
+            </select>
+            
+            <label>Section</label>
+            <select id="input_section">
+                <option value="" disabled selected>Select Section</option>
+                <option value="Emerald">Emerald</option>
+                <option value="Ruby">Ruby</option>
+                <option value="Sapphire">Sapphire</option>
+                <option value="Topaz">Topaz</option>
+            </select>
+
+            <label>Favorite Subject</label>
+            <select id="input_subject">
+                <option value="" disabled selected>Select Subject</option>
+                <option value="English">English</option>
+                <option value="Math">Math</option>
+                <option value="Science">Science</option>
+                <option value="Social Studies">Social Studies</option>
+            </select>
+            
+            <button py-click="add_classmate_func">Add to List</button>
+        </div>
+
+        <div id="output-list">
+            <h1>Classmate Registry</h1>
+            <div id="display-area"></div>
+        </div>
+    </div>
+    <script type="py" src="main.py"></script>
+</body>
+</html>
